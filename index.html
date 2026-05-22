@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Fotogram - Câmera Retrô</title>
+</head>
+<body>
+
+    <div class="camera-corpo">
+        
+        <div class="camera-topo">
+            <div class="disparador-base">
+                <button class="botao-disparador" onclick="capturarPhoto('normal')" title="Disparar!"></button>
+            </div>
+            <div class="dial-retro"></div>
+        </div>
+
+        <div class="camera-painel">
+            <h1>Fotogram</h1>
+            
+            <div class="lente-anel-externo">
+                <div class="lente-anel-interno">
+                    <video id="camera" autoplay></video>
+                </div>
+            </div>
+
+            <div class="botoes-container">
+                <p class="label-painel">SELECIONAR FILTRO</p>
+                <div class="botoes">
+                    <button onclick="capturarPhoto('normal')">Normal</button>
+                    <button onclick="capturarPhoto('cinza')">Preto e Branco</button>
+                    <button onclick="capturarPhoto('antiga')">Antiga</button>
+                    <button onclick="capturarPhoto('desfoque')">Blur</button>
+                    <button onclick="capturarPhoto('brilho')">Brilho</button>
+                    <button onclick="capturarPhoto('saturacao')">Saturada</button>
+                    <button onclick="capturarPhoto('inverterCor')">Cor Invertida</button>
+                    <button onclick="capturarPhoto('opacidade')">Opaco</button>
+                    <button onclick="capturarPhoto('inverter')">Espelho</button>
+                </div>
+            </div>
+        </div> 
+    </div>
+
+    <div id="photos" class="photos"></div>
+
+    <script src="index.js"></script>
+</body>
+</html>
