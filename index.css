@@ -52,7 +52,7 @@ body {
     top: -10px;
     left: 4px;
     cursor: pointer;
-    transition: transform 0.05s transparent;
+    transition: transform 0.05s ease;
     box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
@@ -135,7 +135,16 @@ h1 {
     height: 120%;
     background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 40%, transparent 45%);
     pointer-events: none;
-    z-index: 2;
+    z-index: 5; /* Aumentado para o reflexo ficar acima de tudo */
+}
+
+/* NOVO: Ajuste do Container da Lente para empilhar vídeo e o canvas da IA */
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
 }
 
 video {
@@ -144,6 +153,23 @@ video {
     object-fit: cover;
     transform: scale(-1, 1); /* Mantém espelhado para o usuário */
     border-radius: 50%;
+    transition: filter 0.2s ease;
+}
+
+/* NOVO: Regra exclusiva para o Canvas de rastreamento do rosto ficar transparente */
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none; /* Deixa cliques passarem através dele se necessário */
+    transform: scale(-1, 1); /* Espelha o canvas de detecção para alinhar perfeitamente com o vídeo espelhado */
+    background: transparent !important; /* Força o fundo a sumir */
+    padding: 0 !important; /* Remove o espaçamento de polaroid neste canvas */
+    border: none !important; /* Remove as bordas de foto neste canvas */
+    box-shadow: none !important; /* Remove a sombra neste canvas */
 }
 
 /* --- PAINEL DE CONTROLE DE FILTROS --- */
@@ -208,7 +234,8 @@ button:not(.botao-disparador):active {
     padding: 20px;
 }
 
-canvas {
+/* MODIFICADO: Agora aplica o design estilo Polaroid apenas nas fotos salvas (.photos canvas) */
+.photos canvas {
     background-color: #fffbf5; /* Branco envelhecido papel */
     padding: 12px 12px 45px 12px; /* Margem clássica da Polaroid embaixo */
     border-radius: 2px;
@@ -219,11 +246,11 @@ canvas {
     width: 170px;
 }
 
-canvas:nth-child(even) {
+.photos canvas:nth-child(even) {
     transform: rotate(4deg) translateY(5px);
 }
 
-canvas:hover {
+.photos canvas:hover {
     transform: scale(1.15) rotate(0deg) translateY(-10px);
     box-shadow: 0 20px 35px rgba(0,0,0,0.3);
     z-index: 10;

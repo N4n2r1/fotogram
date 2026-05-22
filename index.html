@@ -12,7 +12,7 @@
         
         <div class="camera-topo">
             <div class="disparador-base">
-                <button class="botao-disparador" onclick="capturarPhoto('normal')" title="Disparar!"></button>
+                <button class="botao-disparador" onclick="capturarPhoto()" title="Disparar!"></button>
             </div>
             <div class="dial-retro"></div>
         </div>
@@ -22,22 +22,31 @@
             
             <div class="lente-anel-externo">
                 <div class="lente-anel-interno">
-                    <video id="camera" autoplay></video>
+                    <div class="video-container" style="position: relative; width: 100%; height: 100%;">
+                        <video id="camera" autoplay muted playsinline></video>
+                        <canvas id="overlay" style="position: absolute; top: 0; left: 0;"></canvas>
+                    </div>
                 </div>
             </div>
 
             <div class="botoes-container">
                 <p class="label-painel">SELECIONAR FILTRO</p>
                 <div class="botoes">
-                    <button onclick="capturarPhoto('normal')">Normal</button>
-                    <button onclick="capturarPhoto('cinza')">Preto e Branco</button>
-                    <button onclick="capturarPhoto('antiga')">Antiga</button>
-                    <button onclick="capturarPhoto('desfoque')">Blur</button>
-                    <button onclick="capturarPhoto('brilho')">Brilho</button>
-                    <button onclick="capturarPhoto('saturacao')">Saturada</button>
-                    <button onclick="capturarPhoto('inverterCor')">Cor Invertida</button>
-                    <button onclick="capturarPhoto('opacidade')">Opaco</button>
-                    <button onclick="capturarPhoto('inverter')">Espelho</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('cachorrinho')" style="background-color: #d2a679; color: #fff;">🐶 Cachorrinho</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('aranha')" style="background-color: #e60000; color: #fff;">🕷️ Homem-Aranha</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('palhaco')" style="background-color: #ffcc00; color: #000;">🤡 Palhaco</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('laco')" style="background-color: #ffcc00; color: #000;">🎀 Laço</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('mascara')" style="background-color: #ffcc00; color: #000;">🎩 Máscara</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('gato')" style="background-color: #ffcc00; color: #000;">🐈Gato</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('normal')">Normal</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('cinza')">Preto e Branco</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('antiga')">Antiga</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('desfoque')">Blur</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('brilho')">Brilho</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('saturacao')">Saturada</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('inverterCor')">Cor Invertida</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('opacidade')">Opaco</button>
+                    <button class="filtro-btn" onclick="mudarFiltro('inverter')">Espelho</button>
                 </div>
             </div>
         </div> 
@@ -45,6 +54,7 @@
 
     <div id="photos" class="photos"></div>
 
-    <script src="index.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script defer src="index.js"></script>
 </body>
 </html>
